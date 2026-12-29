@@ -13,6 +13,9 @@
         <maven.compiler.target>20</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <kotlin.version>2.0.21</kotlin.version>
+        <!--толька для настольной версии-->
+        <javafx.version>21</javafx.version>
+        <!--толька для настольной версии-->
     </properties>
     <dependencies>
         <dependency>
@@ -52,6 +55,19 @@
             <version>2.20.0</version>
         </dependency>
 
+        <!--толька для настольной версии-->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <!--толька для настольной версии-->
+
             <!-- Другие зависимости -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
@@ -61,5 +77,20 @@
 
     </dependencies>
 
+    <!--толька для настольной версии-->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <!--org.example.control_panel.desktop.Desktop-->
+                    <mainClass>org.example.control_panel.desktop.Desktop</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    <!--толька для настольной версии-->
 
 </project>
